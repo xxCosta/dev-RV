@@ -1,11 +1,22 @@
 FROM fedora:latest
-WORKDIR /~/.config
-RUN <<EOF 
-dnf -y update 
-dnf -y upgrade 
-dnf install -y tar curl wget git
+
+RUN <<EOF
+dnf -y update
+dnf -y upgrade
+dnf install -y clang curl wget git node
+EOF
+
+RUN <<EOF
 curl https://sh.rustup.rs -sSf | sh -s -- -y
 git clone https://github.com/xxCosta/nvim.git ~/.config/nvim
-cargo install --git https://github.com/MordechaiHadad/bob.git
-bob install 0.12.2
 EOF
+
+ENV PATH="/root/.cargo/bin:${PATH}"
+
+RUN cargo install --git https://github.com/MordechaiHadad/bob.git
+ENV PATH="/root/.local/share/bob/nvim-bin:${PATH}"
+RUN bob install stable && bob use stable
+
+RUN nvim --headless "+Lazy! sync" +qa
+RUN mkdir /vlocal
+

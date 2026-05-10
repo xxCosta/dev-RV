@@ -4,8 +4,7 @@
   },
   "scripts": { 
     "build": "podman build -t devpod .",
-    "new": "podman run -v .:/app -it  devpod bash",
-    "refresh": "refresh.ts"
-
+    "new": "podman run -v .:/vlocal -it  devpod bash",
+    "refresh": "bun run refresh.ts"
   }
 }
