@@ -5,7 +5,7 @@
   "scripts": { 
     "build": "podman build -t devpod .",
     "new": "podman run -v .:/app -it  devpod bash",
-    "refresh": ""
+    "refresh": "refresh.ts"
 
   }
 }
